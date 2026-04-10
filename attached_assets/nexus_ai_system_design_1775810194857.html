@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0b0f;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8eaf0;
+    --muted: #7a7f8e;
+    --accent: #5b7fff;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --coral: #f87171;
+    --teal: #22d3ee;
+    --pink: #f472b6;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,11,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-logo {
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+    margin-right: 20px;
+    padding: 14px 0;
+  }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 14px 10px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav a:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 960px; margin: 0 auto; padding: 0 20px 80px; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 52px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(91,127,255,0.12);
+    border: 1px solid rgba(91,127,255,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 10px;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%, var(--teal) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--muted);
+  }
+  .pill.green { color: var(--green); border-color: rgba(52,211,153,0.25); background: rgba(52,211,153,0.06); }
+  .pill.amber { color: var(--amber); border-color: rgba(251,191,36,0.25); background: rgba(251,191,36,0.06); }
+  .pill.blue  { color: var(--accent); border-color: rgba(91,127,255,0.25); background: rgba(91,127,255,0.06); }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 56px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 18px; font-weight: 600; }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* ── CARDS ── */
+  .card-grid { display: grid; gap: 12px; }
+  .card-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: var(--border2); }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: var(--mono);
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .card-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .card-accent-blue  { border-left: 3px solid var(--accent); }
+  .card-accent-green { border-left: 3px solid var(--green); }
+  .card-accent-amber { border-left: 3px solid var(--amber); }
+  .card-accent-coral { border-left: 3px solid var(--coral); }
+  .card-accent-teal  { border-left: 3px solid var(--teal); }
+  .card-accent-pink  { border-left: 3px solid var(--pink); }
+  .card-accent-purple{ border-left: 3px solid var(--accent2); }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.8;
+    overflow-x: auto;
+    color: var(--text);
+    margin: 12px 0;
+  }
+  .code-block .k  { color: var(--accent2); }   /* keyword */
+  .code-block .s  { color: var(--green); }      /* string */
+  .code-block .c  { color: var(--muted); }      /* comment */
+  .code-block .n  { color: var(--teal); }       /* name */
+  .code-block .num{ color: var(--amber); }      /* number */
+
+  /* ── ARCH DIAGRAM ── */
+  .arch-diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .arch-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .arch-box {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+    min-width: 110px;
+  }
+  .arch-arrow {
+    color: var(--muted);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .arch-box.blue   { background: rgba(91,127,255,0.12); border-color: rgba(91,127,255,0.35); color: #93b4ff; }
+  .arch-box.green  { background: rgba(52,211,153,0.10); border-color: rgba(52,211,153,0.3);  color: #6ee7b7; }
+  .arch-box.amber  { background: rgba(251,191,36,0.10); border-color: rgba(251,191,36,0.3);  color: #fcd34d; }
+  .arch-box.teal   { background: rgba(34,211,238,0.10); border-color: rgba(34,211,238,0.3);  color: #67e8f9; }
+  .arch-box.pink   { background: rgba(244,114,182,0.10);border-color: rgba(244,114,182,0.3); color: #f9a8d4; }
+  .arch-box.coral  { background: rgba(248,113,113,0.10);border-color: rgba(248,113,113,0.3); color: #fca5a5; }
+  .arch-box.purple { background: rgba(167,139,250,0.10);border-color: rgba(167,139,250,0.3); color: #c4b5fd; }
+  .arch-label {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-bottom: 16px;
+    letter-spacing: .04em;
+  }
+  .arch-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 12px 0;
+    font-family: var(--mono);
+  }
+  .arch-divider::before, .arch-divider::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: var(--border2);
+  }
+
+  /* ── STEP LIST ── */
+  .step-list { list-style: none; }
+  .step-list li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 22px; height: 22px;
+    background: rgba(91,127,255,0.15);
+    border: 1px solid rgba(91,127,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-family: var(--mono);
+  }
+  .step-content strong { font-weight: 600; color: var(--text); display: block; margin-bottom: 2px; }
+  .step-content span   { color: var(--muted); font-size: 12px; }
+
+  /* ── TAG CLOUD ── */
+  .tag-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+  .tag.blue  { background: rgba(91,127,255,0.12); color: #93b4ff; border: 1px solid rgba(91,127,255,0.25); }
+  .tag.green { background: rgba(52,211,153,0.10); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.2); }
+  .tag.amber { background: rgba(251,191,36,0.10); color: #fcd34d; border: 1px solid rgba(251,191,36,0.2); }
+  .tag.teal  { background: rgba(34,211,238,0.10); color: #67e8f9; border: 1px solid rgba(34,211,238,0.2); }
+  .tag.pink  { background: rgba(244,114,182,0.10);color: #f9a8d4; border: 1px solid rgba(244,114,182,0.2); }
+  .tag.coral { background: rgba(248,113,113,0.10);color: #fca5a5; border: 1px solid rgba(248,113,113,0.2); }
+  .tag.purple{ background: rgba(167,139,250,0.10);color: #c4b5fd; border: 1px solid rgba(167,139,250,0.2); }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .data-table th {
+    text-align: left;
+    padding: 8px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+  }
+  .data-table td {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .td-mono { font-family: var(--mono); font-size: 11px; color: var(--green); }
+
+  /* ── TOC SIDEBAR ── */
+  .two-col { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
+  .toc {
+    position: sticky;
+    top: 50px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .toc-title { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; font-family: var(--mono); }
+  .toc a { display: block; color: var(--muted); text-decoration: none; font-size: 12px; padding: 4px 0; border-left: 2px solid transparent; padding-left: 8px; transition: all .15s; }
+  .toc a:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ── INFO BANNER ── */
+  .banner {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .banner.blue  { background: rgba(91,127,255,0.08); border: 1px solid rgba(91,127,255,0.2); color: #93b4ff; }
+  .banner.green { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2); color: #6ee7b7; }
+  .banner.amber { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); color: #fcd34d; }
+  .banner-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── FLOW ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .flow-step {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .flow-arrow { color: var(--muted); padding: 0 6px; font-size: 14px; }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .card-grid.cols-2, .card-grid.cols-3 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+    .two-col { grid-template-columns: 1fr; }
+    .toc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">⬡ NexusAI</div>
+  <a href="#overview">Overview</a>
+  <a href="#features">Features</a>
+  <a href="#arch">Architecture</a>
+  <a href="#voice">Voice Stack</a>
+  <a href="#llm">LLM Brain</a>
+  <a href="#frontend">Frontend</a>
+  <a href="#backend">Backend</a>
+  <a href="#infra">Infrastructure</a>
+  <a href="#data">Data</a>
+  <a href="#security">Security</a>
+  <a href="#build">Build Guide</a>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero" id="overview">
+    <div class="hero-badge">⬡ System Design Document v1.0</div>
+    <h1><span>NexusAI</span><br>Full System Blueprint</h1>
+    <p class="hero-sub">A complete, production-ready AI voice assistant platform built entirely with open-source models and free infrastructure. Every component, every integration, every implementation detail — mapped.</p>
+    <div class="hero-pills">
+      <span class="pill green">100% Free Stack</span>
+      <span class="pill green">Open Source</span>
+      <span class="pill blue">Voice-First</span>
+      <span class="pill blue">LLM Brain</span>
+      <span class="pill amber">Self-Hostable</span>
+      <span class="pill amber">Zero Vendor Lock-in</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: HIGH-LEVEL ARCHITECTURE -->
+  <div class="section" id="arch">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(91,127,255,0.15)">🏗</div>
+      <div class="section-title">High-Level Architecture</div>
+      <div class="section-num">01</div>
+    </div>
+
+    <div class="arch-diagram">
+      <div class="arch-label">USER LAYER</div>
+      <div class="arch-row">
+        <div class="arch-box blue">Web App (React)</div>
+        <div class="arch-box blue">Mobile App (RN)</div>
+        <div class="arch-box blue">Desktop App (Tauri)</div>
+        <div class="arch-box blue">CLI / API</div>
+      </div>
+
+      <div class="arch-divider">WebSocket + REST API Gateway</div>
+
+      <div class="arch-label">VOICE PIPELINE</div>
+      <div class="arch-row">
+        <div class="arch-box teal">Wake Word (OpenWakeWord)</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box teal">STT (Whisper)</div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-box teal">VAD (Silero)</div>
+      </div>
+
+      <div class="arch-divider">Orchestration Layer (FastAPI)</div>
+
+      <div class="arch-label">AI BRAIN LAYER</div>
+      <div class="arch-row">
+        <div class="arch-box purple">LLM (Ollama / Groq / OpenRouter)</div>
+        <div class="arch-arrow">↔</div>
+        <div class="arch-box purple">Memory (Mem0 + Qdrant)</div>
+        <div class="arch-arrow">↔</div>
+        <div class="arch-box purple">RAG (LangChain)</div>
+      </div>
+
+      <div class="arch-divider">Tool / Agent Layer</div>
+
+      <div class="arch-label">OUTPUT + SERVICES</div>
+      <div class="arch-row">
+        <div class="arch-box green">TTS (Kokoro / Coqui)</div>
+        <div class="arch-box amber">Task Queue (Celery)</div>
+        <div class="arch-box coral">Plugins / Tools</div>
+        <div class="arch-box pink">Notification Service</div>
+      </div>
+
+      <div class="arch-divider">Data Layer</div>
+
+      <div class="arch-row">
+        <div class="arch-box">PostgreSQL</div>
+        <div class="arch-box">Redis</div>
+        <div class="arch-box">Qdrant (Vector)</div>
+        <div class="arch-box">S3-compatible (MinIO)</div>
+      </div>
+    </div>
+
+    <!-- Full Request Lifecycle -->
+    <div style="margin-top:20px">
+      <div class="card-label" style="margin-bottom:8px">Full Request Lifecycle — Voice Input to Response</div>
+      <div class="flow">
+        <div class="flow-step" style="color:var(--teal)">🎤 Mic Input</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">VAD Detection</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Whisper STT</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Intent Parser</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="color:var(--accent2)">LLM + Memory</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Tool Router</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Response Builder</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="color:var(--green)">TTS → 🔊</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: FEATURES -->
+  <div class="section" id="features">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(52,211,153,0.15)">✦</div>
+      <div class="section-title">All Features</div>
+      <div class="section-num">02</div>
+    </div>
+
+    <div class="card-grid cols-2" style="margin-bottom:16px">
+      <div class="card card-accent-teal">
+        <div class="card-label">Core Voice</div>
+        <div class="card-title">Voice Interaction Engine</div>
+        <div class="card-desc">Wake-word detection, continuous listening, real-time STT, natural TTS output, multi-speaker diarization, noise suppression, voice activity detection.</div>
+        <div class="tag-wrap">
+          <span class="tag teal">OpenWakeWord</span>
+          <span class="tag teal">Whisper</span>
+          <span class="tag teal">Silero VAD</span>
+          <span class="tag teal">Kokoro TTS</span>
+        </div>
+      </div>
+      <div class="card card-accent-purple">
+        <div class="card-label">AI Brain</div>
+        <div class="card-title">Conversational Intelligence</div>
+        <div class="card-desc">Multi-turn conversations, context retention across sessions, RAG over user documents, function calling, streaming responses, persona switching.</div>
+        <div class="tag-wrap">
+          <span class="tag purple">Ollama</span>
+          <span class="tag purple">LLaMA 3</span>
+          <span class="tag purple">Mistral</span>
+          <span class="tag purple">Groq API</span>
+        </div>
+      </div>
+      <div class="card card-accent-blue">
+        <div class="card-label">Memory System</div>
+        <div class="card-title">Persistent Long-Term Memory</div>
+        <div class="card-desc">User preference learning, episodic memory storage, semantic search over past conversations, memory summarization, forget/privacy controls.</div>
+        <div class="tag-wrap">
+          <span class="tag blue">Mem0</span>
+          <span class="tag blue">Qdrant</span>
+          <span class="tag blue">LangChain</span>
+        </div>
+      </div>
+      <div class="card card-accent-amber">
+        <div class="card-label">Agent / Tools</div>
+        <div class="card-title">Agentic Task Execution</div>
+        <div class="card-desc">Web search, calendar management, code execution, file operations, email drafting, weather, reminders, calculator, plugin ecosystem.</div>
+        <div class="tag-wrap">
+          <span class="tag amber">LangChain Agents</span>
+          <span class="tag amber">Tool API</span>
+          <span class="tag amber">SearXNG</span>
+        </div>
+      </div>
+      <div class="card card-accent-coral">
+        <div class="card-label">Multi-Modal</div>
+        <div class="card-title">Vision + Document Understanding</div>
+        <div class="card-desc">Image analysis via LLaVA, PDF/doc parsing, OCR on images, screenshot understanding, chart reading, visual Q&amp;A.</div>
+        <div class="tag-wrap">
+          <span class="tag coral">LLaVA</span>
+          <span class="tag coral">Tesseract</span>
+          <span class="tag coral">PyMuPDF</span>
+        </div>
+      </div>
+      <div class="card card-accent-pink">
+        <div class="card-label">Personalization</div>
+        <div class="card-title">User Profiles &amp; Customization</div>
+        <div class="card-desc">Voice cloning for TTS output, persona selection, custom wake word training, language/accent support, mood detection, adaptive response style.</div>
+        <div class="tag-wrap">
+          <span class="tag pink">Coqui XTTS</span>
+          <span class="tag pink">OpenWakeWord</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid cols-3">
+      <div class="card">
+        <div class="card-label">Integrations</div>
+        <div class="card-title">3rd Party Plugins</div>
+        <div class="card-desc">Spotify, smart home, Notion, GitHub, Slack, Google Calendar via open APIs and webhooks.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Realtime</div>
+        <div class="card-title">Live Streaming Responses</div>
+        <div class="card-desc">Token streaming via WebSocket, partial TTS playback, typing indicators, interrupt handling.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Analytics</div>
+        <div class="card-title">Usage Dashboard</div>
+        <div class="card-desc">Query history, response latency, most-used tools, conversation export, privacy audit log.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Auth</div>
+        <div class="card-title">Authentication</div>
+        <div class="card-desc">Email + OAuth2 login (Google, GitHub), JWT sessions, passkey support via SimpleWebAuthn.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Offline</div>
+        <div class="card-title">Offline Mode</div>
+        <div class="card-desc">Full local inference via Ollama, local Whisper, local TTS — zero internet needed.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Admin</div>
+        <div class="card-title">Admin Panel</div>
+        <div class="card-desc">User management, model config, system health, plugin toggle, API key management.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: VOICE STACK -->
+  <div class="section" id="voice">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(34,211,238,0.15)">🎙</div>
+      <div class="section-title">Voice Stack — Free Open Source Models</div>
+      <div class="section-num">03</div>
+    </div>
+
+    <div class="banner blue">
+      <div class="banner-icon">ℹ</div>
+      <div>All voice models run locally. No API keys, no usage costs, no data sent to third parties. Install once, run forever.</div>
+    </div>
+
+    <table class="data-table" style="margin-bottom:20px">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Tool / Model</th>
+          <th>Install Command</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Wake Word Detection</strong></td>
+          <td>OpenWakeWord</td>
+          <td class="td-mono">pip install openwakeword</td>
+          <td>Custom wake word training included. Runs on CPU.</td>
+        </tr>
+        <tr>
+          <td><strong>Voice Activity Detection</strong></td>
+          <td>Silero VAD</td>
+          <td class="td-mono">pip install silero-vad</td>
+          <td>Detects start/end of speech. Extremely lightweight.</td>
+        </tr>
+        <tr>
+          <td><strong>Speech-to-Text</strong></td>
+          <td>OpenAI Whisper (local)</td>
+          <td class="td-mono">pip install openai-whisper</td>
+          <td>Use <span style="font-family:var(--mono);color:var(--amber)">whisper.cpp</span> for fastest CPU inference.</td>
+        </tr>
+        <tr>
+          <td><strong>STT Alt (faster)</strong></td>
+          <td>faster-whisper</td>
+          <td class="td-mono">pip install faster-whisper</td>
+          <td>CTranslate2-optimized. 4× faster than Whisper.</td>
+        </tr>
+        <tr>
+          <td><strong>Text-to-Speech</strong></td>
+          <td>Kokoro TTS</td>
+          <td class="td-mono">pip install kokoro</td>
+          <td>Apache 2.0, very high quality, 82M params, runs locally.</td>
+        </tr>
+        <tr>
+          <td><strong>TTS Alt (voice clone)</strong></td>
+          <td>Coqui XTTS v2</td>
+          <td class="td-mono">pip install TTS</td>
+          <td>Clone any voice from 6 sec sample. Multi-lingual.</td>
+        </tr>
+        <tr>
+          <td><strong>Audio Capture</strong></td>
+          <td>PyAudio / sounddevice</td>
+          <td class="td-mono">pip install sounddevice</td>
+          <td>Cross-platform mic input. Use <span style="font-family:var(--mono);color:var(--amber)">sounddevice</span> for reliability.</td>
+        </tr>
+        <tr>
+          <td><strong>Noise Suppression</strong></td>
+          <td>RNNoise / DeepFilterNet</td>
+          <td class="td-mono">pip install deepfilternet</td>
+          <td>Real-time noise filter before STT. Huge accuracy boost.</td>
+        </tr>
+        <tr>
+          <td><strong>Speaker Diarization</strong></td>
+          <td>pyannote.audio</td>
+          <td class="td-mono">pip install pyannote.audio</td>
+          <td>Who spoke when. Useful for multi-user scenarios.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-label" style="margin-bottom:8px">Voice Pipeline Implementation (Python)</div>
+    <div class="code-block"><span class="c"># nexusai/voice/pipeline.py</span>
+<span class="k">import</span> sounddevice <span class="k">as</span> sd
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> openwakeword.model <span class="k">import</span> Model
+<span class="k">from</span> faster_whisper <span class="k">import</span> WhisperModel
+<span class="k">from</span> kokoro <span class="k">import</span> KPipeline
+<span class="k">from</span> silero_vad <span class="k">import</span> load_silero_vad, read_audio
+
+<span class="k">class</span> <span class="n">VoicePipeline</span>:
+    <span class="k">def</span> <span class="n">__init__</span>(self):
+        <span class="c"># Wake word — uses "nexus" or custom model</span>
+        self.wake_model = Model(wakeword_models=[<span class="s">"nexus"</span>])
+        <span class="c"># STT — tiny.en is fastest, use "medium" for accuracy</span>
+        self.stt = WhisperModel(<span class="s">"medium"</span>, device=<span class="s">"cpu"</span>, compute_type=<span class="s">"int8"</span>)
+        <span class="c"># VAD</span>
+        self.vad = load_silero_vad()
+        <span class="c"># TTS — Kokoro "af_heart" is default voice</span>
+        self.tts = KPipeline(lang_code=<span class="s">'a'</span>)
+
+    <span class="k">def</span> <span class="n">listen_and_transcribe</span>(self) -> str:
+        audio = self._record_until_silence()
+        segments, _ = self.stt.transcribe(audio, beam_size=<span class="num">5</span>)
+        <span class="k">return</span> <span class="s">" "</span>.join([s.text <span class="k">for</span> s <span class="k">in</span> segments])
+
+    <span class="k">def</span> <span class="n">speak</span>(self, text: str):
+        generator = self.tts(text, voice=<span class="s">'af_heart'</span>)
+        <span class="k">for</span> _, _, audio <span class="k">in</span> generator:
+            sd.play(audio, samplerate=<span class="num">24000</span>); sd.wait()</div>
+  </div>
+
+  <!-- SECTION 4: LLM BRAIN -->
+  <div class="section" id="llm">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(167,139,250,0.15)">🧠</div>
+      <div class="section-title">LLM Brain — Free AI Models</div>
+      <div class="section-num">04</div>
+    </div>
+
+    <div class="banner green">
+      <div class="banner-icon">✓</div>
+      <div>Use <strong>Ollama</strong> for fully local inference (free, offline). Use <strong>Groq</strong> free tier for cloud-fast inference (free, requires account). Use <strong>OpenRouter</strong> for model variety (free tier available).</div>
+    </div>
+
+    <table class="data-table" style="margin-bottom:20px">
+      <thead>
+        <tr>
+          <th>Provider</th>
+          <th>Models</th>
+          <th>Free Tier</th>
+          <th>Best For</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ollama (local)</strong></td>
+          <td>LLaMA 3.2, Mistral, Phi-3, Gemma 2, Qwen2.5</td>
+          <td class="td-mono">100% free always</td>
+          <td>Privacy, offline, no limits</td>
+        </tr>
+        <tr>
+          <td><strong>Groq</strong></td>
+          <td>LLaMA 3.3 70B, Mixtral, Gemma</td>
+          <td class="td-mono">~14,400 req/day</td>
+          <td>Ultra-fast inference (300 t/s)</td>
+        </tr>
+        <tr>
+          <td><strong>OpenRouter</strong></td>
+          <td>100+ models incl. free ones</td>
+          <td class="td-mono">Free models available</td>
+          <td>Model variety, fallback routing</td>
+        </tr>
+        <tr>
+          <td><strong>HuggingFace Inference</strong></td>
+          <td>Zephyr, Mistral, Falcon</td>
+          <td class="td-mono">Free tier</td>
+          <td>Backup / specialized models</td>
+        </tr>
+        <tr>
+          <td><strong>Cerebras</strong></td>
+          <td>LLaMA 3.1 70B</td>
+          <td class="td-mono">Free tier</td>
+          <td>Very fast, good free limits</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card-grid cols-2">
+      <div class="card card-accent-purple">
+        <div class="card-label">Ollama Setup</div>
+        <div class="card-title">Local LLM Installation</div>
+        <div class="code-block" style="margin-top:8px"><span class="c"># Install Ollama</span>
+curl -fsSL https://ollama.ai/install.sh | sh
+
+<span class="c"># Pull recommended models</span>
+ollama pull llama3.2        <span class="c"># 3B — fast, low RAM</span>
+ollama pull mistral         <span class="c"># 7B — balanced</span>
+ollama pull llama3.1:70b   <span class="c"># 70B — best quality</span>
+ollama pull llava           <span class="c"># vision model</span>
+
+<span class="c"># Start API server (OpenAI-compatible)</span>
+ollama serve  <span class="c"># listens on :11434</span></div>
+      </div>
+      <div class="card card-accent-blue">
+        <div class="card-label">LLM Router (Python)</div>
+        <div class="card-title">Smart Model Switching</div>
+        <div class="code-block" style="margin-top:8px"><span class="c"># nexusai/llm/router.py</span>
+<span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+<span class="k">class</span> <span class="n">LLMRouter</span>:
+  <span class="k">def</span> <span class="n">__init__</span>(self, mode=<span class="s">"local"</span>):
+    <span class="k">if</span> mode == <span class="s">"local"</span>:
+      self.client = OpenAI(
+        base_url=<span class="s">"http://localhost:11434/v1"</span>,
+        api_key=<span class="s">"ollama"</span>
+      )
+      self.model = <span class="s">"llama3.2"</span>
+    <span class="k">elif</span> mode == <span class="s">"groq"</span>:
+      self.client = OpenAI(
+        base_url=<span class="s">"https://api.groq.com/openai/v1"</span>,
+        api_key=os.getenv(<span class="s">"GROQ_API_KEY"</span>)
+      )
+      self.model = <span class="s">"llama-3.3-70b-versatile"</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="card card-accent-teal">
+        <div class="card-label">Memory System</div>
+        <div class="card-title">Long-term Memory with Mem0 + Qdrant</div>
+        <div class="card-desc" style="margin-bottom:12px">Mem0 automatically extracts facts from conversations and stores them as vector embeddings in Qdrant. On each new query, relevant memories are fetched and injected into the prompt context. This makes NexusAI truly persistent.</div>
+        <div class="code-block"><span class="c"># Install</span>
+pip install mem0ai qdrant-client
+
+<span class="c"># Run Qdrant locally (Docker)</span>
+docker run -p <span class="num">6333</span>:<span class="num">6333</span> qdrant/qdrant
+
+<span class="c"># nexusai/memory/mem0_store.py</span>
+<span class="k">from</span> mem0 <span class="k">import</span> Memory
+
+config = {
+  <span class="s">"llm"</span>: {<span class="s">"provider"</span>: <span class="s">"ollama"</span>, <span class="s">"config"</span>: {<span class="s">"model"</span>: <span class="s">"llama3.2"</span>}},
+  <span class="s">"embedder"</span>: {<span class="s">"provider"</span>: <span class="s">"ollama"</span>, <span class="s">"config"</span>: {<span class="s">"model"</span>: <span class="s">"nomic-embed-text"</span>}},
+  <span class="s">"vector_store"</span>: {<span class="s">"provider"</span>: <span class="s">"qdrant"</span>, <span class="s">"config"</span>: {<span class="s">"host"</span>: <span class="s">"localhost"</span>, <span class="s">"port"</span>: <span class="num">6333</span>}}
+}
+memory = Memory.from_config(config)
+
+<span class="c"># Add memory after each conversation turn</span>
+memory.add(<span class="s">"User prefers Python over JS"</span>, user_id=<span class="s">"user_123"</span>)
+
+<span class="c"># Retrieve before LLM call</span>
+relevant = memory.search(<span class="s">"coding language"</span>, user_id=<span class="s">"user_123"</span>)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: FRONTEND -->
+  <div class="section" id="frontend">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(244,114,182,0.15)">🖥</div>
+      <div class="section-title">Frontend Architecture</div>
+      <div class="section-num">05</div>
+    </div>
+
+    <div class="card-grid cols-3" style="margin-bottom:16px">
+      <div class="card card-accent-pink">
+        <div class="card-label">Web App</div>
+        <div class="card-title">React + Vite</div>
+        <div class="card-desc">Main UI. Real-time chat, voice visualizer, memory panel, settings. Deployed free on Vercel or Cloudflare Pages.</div>
+        <div class="tag-wrap">
+          <span class="tag pink">React 18</span>
+          <span class="tag pink">Vite</span>
+          <span class="tag pink">TailwindCSS</span>
+          <span class="tag pink">Zustand</span>
+        </div>
+      </div>
+      <div class="card card-accent-blue">
+        <div class="card-label">Mobile</div>
+        <div class="card-title">React Native (Expo)</div>
+        <div class="card-desc">iOS + Android. Native audio capture, push notifications, background listening mode. Free via Expo Go.</div>
+        <div class="tag-wrap">
+          <span class="tag blue">Expo SDK</span>
+          <span class="tag blue">expo-av</span>
+          <span class="tag blue">React Navigation</span>
+        </div>
+      </div>
+      <div class="card card-accent-amber">
+        <div class="card-label">Desktop</div>
+        <div class="card-title">Tauri (Rust + React)</div>
+        <div class="card-desc">Windows, macOS, Linux. System tray integration, global hotkeys, native notifications. Smaller than Electron.</div>
+        <div class="tag-wrap">
+          <span class="tag amber">Tauri v2</span>
+          <span class="tag amber">Rust</span>
+          <span class="tag amber">React</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-accent-blue">
+      <div class="card-label">Web App File Structure</div>
+      <div class="code-block" style="margin-top:8px">nexusai-frontend/
+├── src/
+│   ├── components/
+│   │   ├── VoiceOrb.tsx          <span class="c"># Animated voice visualizer</span>
+│   │   ├── ChatBubble.tsx        <span class="c"># Message UI with TTS playback</span>
+│   │   ├── MemoryPanel.tsx       <span class="c"># View/edit stored memories</span>
+│   │   ├── ToolCallCard.tsx      <span class="c"># Show when agent uses a tool</span>
+│   │   └── SettingsModal.tsx     <span class="c"># Model, voice, persona settings</span>
+│   ├── hooks/
+│   │   ├── useVoice.ts           <span class="c"># Mic capture + VAD + WebSocket</span>
+│   │   ├── useLLMStream.ts       <span class="c"># Streaming token handler</span>
+│   │   └── useWakeWord.ts        <span class="c"># Browser-side wake word (ONNX)</span>
+│   ├── store/
+│   │   └── nexusStore.ts         <span class="c"># Zustand global state</span>
+│   ├── api/
+│   │   └── client.ts             <span class="c"># REST + WebSocket client</span>
+│   └── pages/
+│       ├── Chat.tsx
+│       ├── Dashboard.tsx
+│       ├── Memories.tsx
+│       └── Admin.tsx
+├── public/
+└── vite.config.ts</div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: BACKEND -->
+  <div class="section" id="backend">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(251,191,36,0.15)">⚙</div>
+      <div class="section-title">Backend Architecture</div>
+      <div class="section-num">06</div>
+    </div>
+
+    <div class="card card-accent-amber" style="margin-bottom:16px">
+      <div class="card-label">API Server</div>
+      <div class="card-title">FastAPI + Python 3.11</div>
+      <div class="code-block" style="margin-top:8px">nexusai-backend/
+├── app/
+│   ├── main.py                   <span class="c"># FastAPI app entrypoint</span>
+│   ├── api/
+│   │   ├── v1/
+│   │   │   ├── chat.py           <span class="c"># POST /chat, stream response</span>
+│   │   │   ├── voice.py          <span class="c"># WS /ws/voice — audio stream</span>
+│   │   │   ├── memory.py         <span class="c"># CRUD memories</span>
+│   │   │   ├── tools.py          <span class="c"># List/invoke tools</span>
+│   │   │   └── admin.py          <span class="c"># Admin endpoints</span>
+│   ├── core/
+│   │   ├── llm_router.py         <span class="c"># Ollama/Groq/OpenRouter switcher</span>
+│   │   ├── voice_pipeline.py     <span class="c"># STT + TTS orchestration</span>
+│   │   ├── memory_manager.py     <span class="c"># Mem0 wrapper</span>
+│   │   ├── rag_engine.py         <span class="c"># LangChain RAG pipeline</span>
+│   │   └── agent_executor.py     <span class="c"># LangChain agent with tools</span>
+│   ├── tools/
+│   │   ├── web_search.py         <span class="c"># SearXNG integration</span>
+│   │   ├── calendar_tool.py      <span class="c"># CalDAV integration</span>
+│   │   ├── code_runner.py        <span class="c"># Sandboxed code execution</span>
+│   │   ├── file_tool.py          <span class="c"># File read/write/search</span>
+│   │   └── weather_tool.py       <span class="c"># Open-Meteo (free)</span>
+│   ├── models/
+│   │   ├── user.py               <span class="c"># SQLAlchemy user model</span>
+│   │   ├── conversation.py       <span class="c"># Conversation + messages</span>
+│   │   └── memory.py             <span class="c"># Memory metadata</span>
+│   ├── db/
+│   │   ├── postgres.py           <span class="c"># SQLAlchemy async engine</span>
+│   │   └── redis_cache.py        <span class="c"># Redis session/cache</span>
+│   └── auth/
+│       ├── jwt.py                <span class="c"># JWT creation/validation</span>
+│       └── oauth.py              <span class="c"># Google/GitHub OAuth2</span>
+├── requirements.txt
+├── Dockerfile
+└── docker-compose.yml</div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card card-accent-coral">
+        <div class="card-label">WebSocket Voice Handler</div>
+        <div class="card-title">Real-Time Audio Streaming</div>
+        <div class="code-block" style="margin-top:8px"><span class="c"># app/api/v1/voice.py</span>
+<span class="k">from</span> fastapi <span class="k">import</span> WebSocket
+<span class="k">import</span> numpy <span class="k">as</span> np
+
+<span class="k">async def</span> <span class="n">ws_voice</span>(ws: WebSocket, user_id: str):
+  <span class="k">await</span> ws.accept()
+  pipeline = VoicePipeline()
+  <span class="k">while True</span>:
+    audio_chunk = <span class="k">await</span> ws.receive_bytes()
+    audio = np.frombuffer(audio_chunk, dtype=np.float32)
+    <span class="k">if</span> pipeline.vad.is_speech(audio):
+      text = pipeline.transcribe(audio)
+      response = <span class="k">await</span> llm_router.chat(text, user_id)
+      tts_audio = pipeline.tts.synthesize(response)
+      <span class="k">await</span> ws.send_bytes(tts_audio)</div>
+      </div>
+      <div class="card card-accent-green">
+        <div class="card-label">Agent Tools (LangChain)</div>
+        <div class="card-title">Tool Definitions</div>
+        <div class="code-block" style="margin-top:8px"><span class="c"># app/core/agent_executor.py</span>
+<span class="k">from</span> langchain.agents <span class="k">import</span> initialize_agent
+<span class="k">from</span> langchain.tools <span class="k">import</span> Tool
+
+tools = [
+  Tool(name=<span class="s">"WebSearch"</span>,
+    func=searxng_search,
+    description=<span class="s">"Search the internet"</span>),
+  Tool(name=<span class="s">"Weather"</span>,
+    func=get_weather,
+    description=<span class="s">"Get weather for a city"</span>),
+  Tool(name=<span class="s">"RunCode"</span>,
+    func=execute_python,
+    description=<span class="s">"Run Python code safely"</span>),
+  Tool(name=<span class="s">"Calendar"</span>,
+    func=get_calendar_events,
+    description=<span class="s">"Check user calendar"</span>),
+]
+
+agent = initialize_agent(
+  tools=tools,
+  llm=llm_router.get_langchain_llm(),
+  agent=<span class="s">"openai-functions"</span>,
+  verbose=<span class="k">True</span>
+)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: INFRASTRUCTURE -->
+  <div class="section" id="infra">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(248,113,113,0.15)">🔧</div>
+      <div class="section-title">Infrastructure — All Free Tiers</div>
+      <div class="section-num">07</div>
+    </div>
+
+    <div class="banner amber">
+      <div class="banner-icon">★</div>
+      <div>This entire stack can be hosted for $0/month using free tiers. For heavy production use, a single $6/month VPS (Hetzner CX22) handles everything except GPU inference.</div>
+    </div>
+
+    <table class="data-table" style="margin-bottom:20px">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Provider (Free)</th>
+          <th>Alternative</th>
+          <th>Limits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontend Hosting</strong></td>
+          <td>Vercel / Cloudflare Pages</td>
+          <td>Netlify, GitHub Pages</td>
+          <td>Unlimited on free tier</td>
+        </tr>
+        <tr>
+          <td><strong>Backend API</strong></td>
+          <td>Render (free) / Railway</td>
+          <td>Fly.io, Koyeb</td>
+          <td>512MB RAM, sleeps on free</td>
+        </tr>
+        <tr>
+          <td><strong>PostgreSQL</strong></td>
+          <td>Supabase / Neon</td>
+          <td>Railway Postgres</td>
+          <td>500MB free / 0.5 GB</td>
+        </tr>
+        <tr>
+          <td><strong>Redis</strong></td>
+          <td>Upstash Redis</td>
+          <td>Redis Cloud free</td>
+          <td>10,000 req/day free</td>
+        </tr>
+        <tr>
+          <td><strong>Vector DB (Qdrant)</strong></td>
+          <td>Qdrant Cloud free tier</td>
+          <td>Self-hosted Docker</td>
+          <td>1GB free cluster</td>
+        </tr>
+        <tr>
+          <td><strong>Object Storage</strong></td>
+          <td>Cloudflare R2</td>
+          <td>Backblaze B2 free</td>
+          <td>10GB free forever</td>
+        </tr>
+        <tr>
+          <td><strong>LLM Inference</strong></td>
+          <td>Groq / Cerebras</td>
+          <td>Ollama (local)</td>
+          <td>Generous free tiers</td>
+        </tr>
+        <tr>
+          <td><strong>Auth</strong></td>
+          <td>Supabase Auth</td>
+          <td>Auth.js (self-hosted)</td>
+          <td>50,000 MAU free</td>
+        </tr>
+        <tr>
+          <td><strong>CI/CD</strong></td>
+          <td>GitHub Actions</td>
+          <td>Gitlab CI</td>
+          <td>2,000 min/month free</td>
+        </tr>
+        <tr>
+          <td><strong>Monitoring</strong></td>
+          <td>Grafana Cloud free</td>
+          <td>Betterstack free</td>
+          <td>10K series free</td>
+        </tr>
+        <tr>
+          <td><strong>Web Search (self-hosted)</strong></td>
+          <td>SearXNG (Docker)</td>
+          <td>DuckDuckGo API</td>
+          <td>Unlimited, self-hosted</td>
+        </tr>
+        <tr>
+          <td><strong>Email (transactional)</strong></td>
+          <td>Resend free tier</td>
+          <td>Brevo / Mailjet</td>
+          <td>3,000 emails/month</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card card-accent-coral">
+      <div class="card-label">Docker Compose — Full Stack</div>
+      <div class="card-title">One-command local dev environment</div>
+      <div class="code-block" style="margin-top:8px"><span class="c"># docker-compose.yml</span>
+<span class="n">version</span>: <span class="s">'3.9'</span>
+<span class="n">services</span>:
+  <span class="n">api</span>:
+    build: ./nexusai-backend
+    ports: [<span class="s">"8000:8000"</span>]
+    environment:
+      DATABASE_URL: postgresql://nexus:nexus@postgres/nexusai
+      REDIS_URL: redis://redis:6379
+      QDRANT_URL: http://qdrant:6333
+      LLM_MODE: local   <span class="c"># or "groq"</span>
+    depends_on: [postgres, redis, qdrant, ollama]
+
+  <span class="n">frontend</span>:
+    build: ./nexusai-frontend
+    ports: [<span class="s">"3000:3000"</span>]
+
+  <span class="n">postgres</span>:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: nexus, POSTGRES_PASSWORD: nexus, POSTGRES_DB: nexusai}
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  <span class="n">redis</span>:
+    image: redis:7-alpine
+
+  <span class="n">qdrant</span>:
+    image: qdrant/qdrant
+    ports: [<span class="s">"6333:6333"</span>]
+    volumes: [qdrant_data:/qdrant/storage]
+
+  <span class="n">ollama</span>:
+    image: ollama/ollama
+    ports: [<span class="s">"11434:11434"</span>]
+    volumes: [ollama_models:/root/.ollama]
+
+  <span class="n">searxng</span>:
+    image: searxng/searxng
+    ports: [<span class="s">"8888:8080"</span>]
+
+<span class="n">volumes</span>: {pgdata, qdrant_data, ollama_models}</div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: DATA LAYER -->
+  <div class="section" id="data">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(52,211,153,0.15)">🗄</div>
+      <div class="section-title">Data Layer &amp; Schema</div>
+      <div class="section-num">08</div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card card-accent-green">
+        <div class="card-label">PostgreSQL Schema</div>
+        <div class="code-block" style="margin-top:8px"><span class="c">-- Users</span>
+<span class="k">CREATE TABLE</span> users (
+  id          UUID <span class="k">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  email       TEXT <span class="k">UNIQUE NOT NULL</span>,
+  name        TEXT,
+  avatar_url  TEXT,
+  preferences JSONB <span class="k">DEFAULT</span> <span class="s">'{}'</span>,
+  created_at  TIMESTAMPTZ <span class="k">DEFAULT</span> now()
+);
+
+<span class="c">-- Conversations</span>
+<span class="k">CREATE TABLE</span> conversations (
+  id         UUID <span class="k">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  user_id    UUID <span class="k">REFERENCES</span> users(id),
+  title      TEXT,
+  mode       TEXT, <span class="c">-- 'voice' | 'text'</span>
+  created_at TIMESTAMPTZ <span class="k">DEFAULT</span> now()
+);
+
+<span class="c">-- Messages</span>
+<span class="k">CREATE TABLE</span> messages (
+  id              UUID <span class="k">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  conversation_id UUID <span class="k">REFERENCES</span> conversations(id),
+  role            TEXT, <span class="c">-- user | assistant | tool</span>
+  content         TEXT,
+  audio_url       TEXT,
+  tool_calls      JSONB,
+  latency_ms      INT,
+  created_at      TIMESTAMPTZ <span class="k">DEFAULT</span> now()
+);</div>
+      </div>
+      <div class="card card-accent-teal">
+        <div class="card-label">Redis Schema</div>
+        <div class="code-block" style="margin-top:8px"><span class="c"># Session storage</span>
+session:{user_id}     → JSON user session (TTL 24h)
+
+<span class="c"># Rate limiting</span>
+ratelimit:{user_id}   → request count (TTL 1min)
+
+<span class="c"># LLM response cache</span>
+llm:cache:{hash}      → response JSON (TTL 1h)
+
+<span class="c"># Active WebSocket connections</span>
+ws:active:{user_id}   → connection info
+
+<span class="c"># Celery task queue</span>
+celery                → task queue
+celery-results        → result backend
+
+<span class="c"># TTS audio cache</span>
+tts:cache:{text_hash} → audio bytes (TTL 6h)</div>
+        <div class="card-label" style="margin-top:14px">Qdrant Collections</div>
+        <div class="code-block"><span class="c"># Collections</span>
+memories              → user memories (embeddings)
+documents             → RAG document chunks
+conversations         → conversation embeddings
+
+<span class="c"># Vector config per collection</span>
+size: <span class="num">768</span>              <span class="c"># nomic-embed-text dim</span>
+distance: Cosine</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: SECURITY -->
+  <div class="section" id="security">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(248,113,113,0.15)">🔒</div>
+      <div class="section-title">Security &amp; Privacy</div>
+      <div class="section-num">09</div>
+    </div>
+
+    <div class="card-grid cols-3">
+      <div class="card card-accent-coral">
+        <div class="card-label">Auth</div>
+        <div class="card-title">JWT + OAuth2</div>
+        <div class="card-desc">Short-lived access tokens (15min), long-lived refresh tokens (7d) in httpOnly cookies. PKCE for OAuth flows. Rate limiting on all auth endpoints.</div>
+      </div>
+      <div class="card card-accent-blue">
+        <div class="card-label">Transport</div>
+        <div class="card-title">HTTPS + WSS</div>
+        <div class="card-desc">All traffic via TLS 1.3. WebSocket connections over WSS. CORS configured strictly. CSP headers on frontend.</div>
+      </div>
+      <div class="card card-accent-green">
+        <div class="card-label">Data Privacy</div>
+        <div class="card-title">User Data Controls</div>
+        <div class="card-desc">One-click memory wipe, conversation export (GDPR), per-user data isolation, optional end-to-end encryption for voice audio.</div>
+      </div>
+      <div class="card card-accent-amber">
+        <div class="card-label">Code Execution</div>
+        <div class="card-title">Sandboxed Runner</div>
+        <div class="card-desc">Python code execution via RestrictedPython + resource limits (CPU, memory, time). Runs in isolated Docker container with no network access.</div>
+      </div>
+      <div class="card card-accent-purple">
+        <div class="card-label">Input Safety</div>
+        <div class="card-title">Prompt Injection Guard</div>
+        <div class="card-desc">Input sanitization, max token limits, system prompt pinning, Llama Guard for content moderation on sensitive deployments.</div>
+      </div>
+      <div class="card card-accent-pink">
+        <div class="card-label">Secrets</div>
+        <div class="card-title">Secret Management</div>
+        <div class="card-desc">All secrets in env vars. Local dev uses .env. Production uses platform secrets (Render, Railway, Vercel). Never committed to git.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 10: BUILD GUIDE -->
+  <div class="section" id="build">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(91,127,255,0.15)">🚀</div>
+      <div class="section-title">Step-by-Step Build Guide</div>
+      <div class="section-num">10</div>
+    </div>
+
+    <div class="banner green">
+      <div class="banner-icon">✓</div>
+      <div>Follow these phases in order. Each phase produces a working, testable build. No step requires a paid service.</div>
+    </div>
+
+    <ul class="step-list">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Set up local development environment</strong>
+          <span>Install: Python 3.11, Node 20, Docker Desktop, Git. Clone repo. Run <code style="font-family:var(--mono);color:var(--amber);font-size:11px">docker-compose up</code> — this starts Postgres, Redis, Qdrant, Ollama, SearXNG.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Pull LLM models via Ollama</strong>
+          <span>Run <code style="font-family:var(--mono);color:var(--amber);font-size:11px">ollama pull llama3.2 && ollama pull nomic-embed-text && ollama pull llava</code>. Test with <code style="font-family:var(--mono);color:var(--amber);font-size:11px">ollama run llama3.2</code>.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Build the voice pipeline</strong>
+          <span>Install Python voice deps: <code style="font-family:var(--mono);color:var(--amber);font-size:11px">pip install faster-whisper kokoro silero-vad openwakeword sounddevice deepfilternet</code>. Test each component independently. Tune Whisper model size to your hardware.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <strong>Build the FastAPI backend</strong>
+          <span>Implement routes in order: /health → /chat (text) → /ws/voice → /memory → /tools. Add SQLAlchemy migrations with Alembic. Test with httpie or Postman.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <strong>Connect Mem0 memory system</strong>
+          <span>Configure Mem0 with Ollama LLM + nomic-embed-text embedder + local Qdrant. Wire memory fetch into every LLM call prompt. Wire memory add after every response.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <strong>Build LangChain agent with tools</strong>
+          <span>Implement tools one by one: web search (SearXNG) → weather (Open-Meteo) → calculator → calendar. Test each tool independently before wiring into agent.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <strong>Build React frontend</strong>
+          <span>Create with <code style="font-family:var(--mono);color:var(--amber);font-size:11px">npm create vite@latest nexusai-frontend</code>. Implement: voice orb, chat UI, WebSocket hook, streaming text renderer, settings panel.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">8</div>
+        <div class="step-content">
+          <strong>Implement authentication</strong>
+          <span>Add Supabase Auth (free) or implement JWT + bcrypt yourself. Add Google OAuth via python-social-auth. Protect all API routes with JWT middleware.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">9</div>
+        <div class="step-content">
+          <strong>Add RAG for documents</strong>
+          <span>Implement file upload → chunk → embed → store in Qdrant pipeline using LangChain document loaders. Add retrieval into LLM context on document-related queries.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">10</div>
+        <div class="step-content">
+          <strong>Deploy to free cloud</strong>
+          <span>Frontend → Vercel (connect GitHub, auto-deploy). Backend → Render or Railway (add env vars, deploy Docker container). DB → Supabase + Neon + Qdrant Cloud + Upstash.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">11</div>
+        <div class="step-content">
+          <strong>Configure CI/CD</strong>
+          <span>Add GitHub Actions: test on PR → build Docker image → push to GHCR → deploy to Render. Set up branch protection requiring tests to pass.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">12</div>
+        <div class="step-content">
+          <strong>Add monitoring</strong>
+          <span>Add Grafana Cloud free (metrics via Prometheus endpoint). Add Sentry free tier for error tracking. Add Uptime Kuma (self-hosted) for uptime monitoring.</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="card card-accent-blue" style="margin-top:20px">
+      <div class="card-label">Complete requirements.txt</div>
+      <div class="code-block" style="margin-top:8px"><span class="c"># Core API</span>
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+websockets==12.0
+pydantic==2.7.0
+
+<span class="c"># Database</span>
+sqlalchemy[asyncio]==2.0.30
+asyncpg==0.29.0
+alembic==1.13.0
+redis[asyncio]==5.0.4
+
+<span class="c"># Voice</span>
+faster-whisper==1.0.0
+kokoro==0.9.2
+silero-vad==5.1
+openwakeword==0.6.0
+sounddevice==0.4.7
+deepfilternet==0.5.6
+pyannote.audio==3.2.0
+
+<span class="c"># LLM / AI</span>
+openai==1.30.0          <span class="c"># also works with Ollama / Groq</span>
+langchain==0.2.0
+langchain-community==0.2.0
+langchain-ollama==0.1.0
+mem0ai==0.0.9
+qdrant-client==1.9.0
+
+<span class="c"># Auth</span>
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+
+<span class="c"># Tools</span>
+httpx==0.27.0
+celery[redis]==5.3.6
+pillow==10.3.0
+pymupdf==1.24.0         <span class="c"># PDF parsing</span>
+pytesseract==0.3.10     <span class="c"># OCR</span>
+
+<span class="c"># Utilities</span>
+python-dotenv==1.0.1
+structlog==24.1.0
+prometheus-client==0.20.0</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="border-top:1px solid var(--border); padding-top:28px; color:var(--muted); font-size:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div>
+      <span style="font-weight:700; color:var(--text)">⬡ NexusAI</span> — System Design Document v1.0
+    </div>
+    <div style="font-family:var(--mono); font-size:11px">
+      100% open source · zero vendor lock-in · built for builders
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
